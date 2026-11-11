@@ -24,6 +24,6 @@ Copy the output into a separate copy of the game while it is closed. Replace `mo
 - **Sound effects** — Keeps 16-bit PCM and caps resampled effects at 11,025 Hz, adjusting loop points. The selected car and motorcycle engine samples, `CarRev.wav`, and `BikeRev.wav` retain their original audio.
 - **Intro videos** — Encodes audio as MP2 at 64 kb/s and copies the video track.
 
-Use `--modo texturas` for textures only, `--modo audio` for audio only, or `--textura 16` for a lower texture limit. Run `python otimizar.py --help` for all options.
+Use `--mode textures` for textures only, `--mode audio` for audio only, or `--texture-size 16` for a lower texture limit. Run `python otimizar.py --help` for all options.
 
-The default sound bank retains its original offsets and logical size. The optional `--compactar-sfx` removes gaps and recalculates the offsets. Test that option on the target engine before use.
+The default sound bank retains its original offsets and logical size. The optional `--compact-sfx` removes gaps and recalculates the offsets. Test that option on the target engine before use.

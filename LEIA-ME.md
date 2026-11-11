@@ -24,6 +24,6 @@ Com o jogo fechado, copie o conteúdo da saída sobre uma segunda cópia do jogo
 - **Efeitos sonoros** — Mantém PCM de 16 bits e limita os efeitos reamostrados a 11.025 Hz, ajustando os pontos de repetição. As amostras selecionadas de motores de carros e motos, `CarRev.wav` e `BikeRev.wav` mantêm o áudio original.
 - **Vídeos de abertura** — Codifica o áudio em MP2 a 64 kb/s e copia a trilha de vídeo.
 
-Use `--modo texturas` para processar só as texturas, `--modo audio` para processar só o áudio ou `--textura 16` para reduzir ainda mais a resolução. Execute `python otimizar.py --help` para ver todas as opções.
+Use `--mode textures` para processar só as texturas, `--mode audio` para processar só o áudio ou `--texture-size 16` para reduzir ainda mais a resolução. Execute `python otimizar.py --help` para ver todas as opções.
 
-Por padrão, o banco de efeitos mantém as posições originais das amostras e o tamanho lógico do arquivo. A opção `--compactar-sfx` remove os espaços vazios e recalcula essas posições. Teste essa opção no motor de destino antes de usá-la.
+Por padrão, o banco de efeitos mantém as posições originais das amostras e o tamanho lógico do arquivo. A opção `--compact-sfx` remove os espaços vazios e recalcula essas posições. Teste essa opção no motor de destino antes de usá-la.

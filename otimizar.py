@@ -334,7 +334,7 @@ def audio(root, out, args, stats, scratch):
                 if stats["áudios individuais"] % 100 == 0:
                     print(f'{stats["áudios individuais"]} áudios processados.', flush=True)
         if folder == "Audio":
-            sound_bank(source, target, args.sfx_hz, args.compactar_sfx, stats)
+            sound_bank(source, target, args.sfx_hz, args.compact_sfx, stats)
     movie_audio(root, out, stats)
 
 
@@ -358,28 +358,38 @@ def main():
     parser = argparse.ArgumentParser(description="Gera uma sobreposição de arquivos para GTA Vice City clássico de PC.")
     parser.add_argument("jogo", type=Path)
     parser.add_argument("saida", type=Path, help="diretório novo")
-    parser.add_argument("--modo", choices=("tudo", "texturas", "audio"), default="tudo")
-    parser.add_argument("--textura", type=int, choices=(16, 32, 64, 128), default=32)
+    parser.add_argument("--mode", choices=("all", "textures", "audio"), default="all",
+                        help="select which assets to process (default: all)")
+    parser.add_argument("--texture-size", type=int, choices=(16, 32, 64, 128), default=32,
+                        help="maximum texture dimension in pixels (default: 32)")
     parser.add_argument("--mp3-kbps", type=int, choices=(32, 48, 64, 80, 96), default=48)
     parser.add_argument("--wav-hz", type=int, choices=(8000, 11025, 16000), default=11025)
     parser.add_argument("--sfx-hz", type=int, choices=(8000, 11025, 16000), default=11025)
-    parser.add_argument("--compactar-sfx", action="store_true",
-                        help="recalcula offsets; requer validar o motor do jogo")
+    parser.add_argument("--compact-sfx", action="store_true",
+                        help="recalculate sound bank offsets; test with the target engine")
+    # Keep older commands working while showing only English options in help.
+    parser.add_argument("--modo", dest="mode", choices=("all", "textures", "audio"),
+                        type=lambda value: {"tudo": "all", "texturas": "textures"}.get(value, value),
+                        help=argparse.SUPPRESS)
+    parser.add_argument("--textura", dest="texture_size", type=int, choices=(16, 32, 64, 128),
+                        help=argparse.SUPPRESS)
+    parser.add_argument("--compactar-sfx", dest="compact_sfx", action="store_true",
+                        help=argparse.SUPPRESS)
     args = parser.parse_args()
     root, out = args.jogo.resolve(), args.saida.resolve()
     if out.exists():
         parser.error("A pasta de saída já existe")
-    if args.modo != "texturas" and not shutil.which("ffmpeg"):
+    if args.mode != "textures" and not shutil.which("ffmpeg"):
         parser.error("Instale FFmpeg")
     stats = Counter()
     with tempfile.TemporaryDirectory(prefix=".vice-city-", dir=out.parent) as temporary:
         scratch = Path(temporary)
         staging = scratch / "resultado"
         staging.mkdir()
-        if args.modo != "audio":
-            textures(root, staging, args.textura, stats)
+        if args.mode != "audio":
+            textures(root, staging, args.texture_size, stats)
             print("IMG e DIR processados.", flush=True)
-        if args.modo != "texturas":
+        if args.mode != "textures":
             audio(root, staging, args, stats, scratch)
         staging.rename(out)
     for name, value in stats.items():
